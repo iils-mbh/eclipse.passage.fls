@@ -25,7 +25,7 @@ import org.eclipse.passage.lic.api.registry.StringServiceId;
 import org.eclipse.passage.lic.base.io.MD5Hashes;
 import org.eclipse.passage.lic.base.io.PathKeyKeeper;
 import org.eclipse.passage.lic.base.registry.ReadOnlyRegistry;
-import org.eclipse.passage.lic.bc.BcStreamCodec;
+import org.eclipse.passage.lic.bc.BcEciesP521StreamCodec;
 import org.eclipse.passage.lic.hc.remote.impl.Equipment;
 import org.eclipse.passage.lic.licenses.model.transport.XmiConditionTransport;
 
@@ -46,7 +46,7 @@ final class TestEquipment implements Supplier<Equipment> {
 
 	@SuppressWarnings("restriction")
 	private StreamCodecRegistry codecs() {
-		return () -> new ReadOnlyRegistry<>(new BcStreamCodec(() -> product));
+		return () -> new ReadOnlyRegistry<>(new BcEciesP521StreamCodec(() -> product));
 	}
 
 	private KeyKeeperRegistry keys() {
