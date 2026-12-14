@@ -23,6 +23,8 @@ public interface NetRequest {
 
 	/**
 	 * Returns the address of the remote sender of this request, if available.
+	 * 
+	 * @since 4.8.0
 	 */
 	default Optional<String> remoteAddress() {
 		return Optional.empty();
