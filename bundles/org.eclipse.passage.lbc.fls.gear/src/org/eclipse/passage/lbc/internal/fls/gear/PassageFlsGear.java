@@ -30,7 +30,7 @@ import org.eclipse.passage.lic.api.registry.StringServiceId;
 import org.eclipse.passage.lic.base.io.MD5Hashes;
 import org.eclipse.passage.lic.base.io.PathKeyKeeper;
 import org.eclipse.passage.lic.base.registry.ReadOnlyRegistry;
-import org.eclipse.passage.lic.bc.BcStreamCodec;
+import org.eclipse.passage.lic.bc.BcEciesP521StreamCodec;
 import org.eclipse.passage.lic.licenses.model.transport.XmiConditionTransport;
 
 @SuppressWarnings("restriction")
@@ -59,7 +59,7 @@ final class PassageFlsGear implements FlsGear {
 
 	@Override
 	public StreamCodec codec(LicensedProduct product) {
-		return new BcStreamCodec(() -> product);
+		return new BcEciesP521StreamCodec(() -> product);
 	}
 
 	@Override
